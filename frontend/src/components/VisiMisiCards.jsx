@@ -1,120 +1,56 @@
+'use client';
 
-"use client";
+import { useState } from 'react';
 
-import { useState } from "react";
-import { kirimPesanKontak } from "@/services/kontakService";
-
-const initialForm = {
-  nama: "",
-  email: "",
-  subjek: "",
-  pesan: "",
-};
-
-export default function FormKontak() {
-  const [form, setForm] = useState(initialForm);
-  const [loading, setLoading] = useState(false);
-  const [notifikasi, setNotifikasi] = useState(null);
-
-  function handleChange(event) {
-    const { name, value } = event.target;
-
-    setForm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  }
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-    setLoading(true);
-    setNotifikasi(null);
-
-    const hasil = await kirimPesanKontak(form);
-
-    if (hasil.success) {
-      setForm(initialForm);
-      setNotifikasi({
-        type: "success",
-        message: "Pesan berhasil dikirim. Terima kasih telah menghubungi kami.",
-      });
-    } else {
-      setNotifikasi({
-        type: "error",
-        message: "Pesan gagal dikirim. Periksa kembali data Anda dan coba lagi.",
-      });
-    }
-
-    setLoading(false);
-  }
+export default function VisiMisiCards({ visi, misi }) {
+  const [openVisi, setOpenVisi] = useState(false);
+  const [openMisi, setOpenMisi] = useState(false);
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
-      {notifikasi && (
-        <div className={`contact-alert ${notifikasi.type}`}>
-          {notifikasi.message}
-        </div>
-      )}
-
-      <div className="form-group">
-        <label htmlFor="nama">Nama Lengkap</label>
-        <input
-          type="text"
-          id="nama"
-          name="nama"
-          placeholder="Masukkan nama lengkap"
-          value={form.nama}
-          onChange={handleChange}
-          required
-        />
-      </div>
-
-      <div className="form-group">
-        <label htmlFor="email">Alamat Email</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          placeholder="contoh@email.com"
-          value={form.email}
-          onChange={handleChange}
-          required
-        />
-      </div>
-
-      <div className="form-group">
-        <label htmlFor="subjek">Subjek</label>
-        <input
-          type="text"
-          id="subjek"
-          name="subjek"
-          placeholder="Masukkan subjek pesan"
-          value={form.subjek}
-          onChange={handleChange}
-          required
-        />
-      </div>
-
-      <div className="form-group">
-        <label htmlFor="pesan">Isi Pesan</label>
-        <textarea
-          id="pesan"
-          name="pesan"
-          rows="6"
-          placeholder="Tuliskan pesan Anda..."
-          value={form.pesan}
-          onChange={handleChange}
-          required
-        />
-      </div>
-
-      <button
-        type="submit"
-        className="contact-submit"
-        disabled={loading}
+    <div className="profile-values">
+      <article
+        className={`value-card ${openVisi ? 'open' : ''}`}
+        onClick={() => setOpenVisi(!openVisi)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setOpenVisi(!openVisi);
+          }
+        }}
       >
-        {loading ? "Mengirim Pesan..." : "Kirim Pesan"}
-      </button>
-    </form>
+        <div className="value-icon">
+          <i className="bi bi-eye-fill"></i>
+        </div>
+        <div className="value-body">
+          <h2>Visi</h2>
+          {openVisi ? <p>{visi}</p> : <p className="value-caption">Landasan kami dalam mencapai cita-cita masa depan</p>}
+        </div>
+        <span className="card-tooltip">Klik untuk melihat visi</span>
+      </article>
+
+      <article
+        className={`value-card ${openMisi ? 'open' : ''}`}
+        onClick={() => setOpenMisi(!openMisi)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setOpenMisi(!openMisi);
+          }
+        }}
+      >
+        <div className="value-icon">
+          <i className="bi bi-bullseye"></i>
+        </div>
+        <div className="value-body">
+          <h2>Misi</h2>
+          {openMisi ? <p>{misi}</p> : <p className="value-caption">Langkah konkret kami untuk mewujudkan visi bersama</p>}
+        </div>
+        <span className="card-tooltip">Klik untuk melihat misi</span>
+      </article>
+    </div>
   );
 }

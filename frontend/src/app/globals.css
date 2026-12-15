@@ -1679,3 +1679,472 @@ img {
     padding: 45px 0;
   }
 }
+
+/* EKSTRAKURIKULER */
+.extracurricular-section {
+  padding: 75px 0;
+}
+
+.extracurricular-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.extracurricular-card {
+  overflow: hidden;
+  background: white;
+  border: 1px solid #e8edf0;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.extracurricular-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+}
+
+.extracurricular-image,
+.extracurricular-placeholder {
+  width: 100%;
+  height: 220px;
+}
+
+.extracurricular-image {
+  display: block;
+  object-fit: cover;
+}
+
+.extracurricular-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #edf4f5;
+  color: #087d75;
+  font-weight: 600;
+}
+
+.extracurricular-body {
+  padding: 24px;
+}
+
+.extracurricular-body h3 {
+  margin-bottom: 12px;
+  color: #173d63;
+  font-size: 20px;
+}
+
+.extracurricular-body p {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+  .extracurricular-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .extracurricular-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .extracurricular-section {
+    padding: 45px 0;
+  }
+}
+
+/* VISI & MISI */
+.profile-values {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 80px;
+  align-items: start;
+}
+
+.value-card {
+  display: flex;
+  gap: 20px;
+  padding: 32px;
+  background: var(--profile-surface);
+  border: 1px solid var(--profile-border);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  transition: all 0.35s ease;
+  cursor: pointer;
+  align-items: flex-start;
+  overflow: visible;
+  position: relative;
+}
+
+.value-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--profile-primary);
+  box-shadow: 0 12px 32px rgba(45, 142, 89, 0.12);
+}
+
+.value-icon {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--profile-primary), var(--profile-primary-dark));
+  color: #ffffff;
+  font-size: 24px;
+  box-shadow: 0 4px 12px rgba(45, 142, 89, 0.3);
+}
+
+.value-body h2 {
+  font-size: 22px;
+  color: var(--profile-text);
+  margin: 0 0 10px;
+}
+
+.value-body p {
+  color: var(--profile-muted);
+  line-height: 1.7;
+  margin: 0;
+  font-size: 15px;
+  white-space: pre-line;
+}
+
+.value-caption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--profile-muted);
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.value-card.open .value-caption {
+  display: none;
+}
+
+.value-card.open .value-body p {
+  display: block;
+  animation: slideDown 0.35s ease forwards;
+}
+
+.value-card:not(.open) .value-body p:not(.value-caption) {
+  display: none;
+}
+
+.value-card.open {
+  border-color: var(--profile-primary);
+  box-shadow: 0 12px 32px rgba(45, 142, 89, 0.12);
+}
+
+.card-tooltip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 2;
+}
+
+.value-card:not(.open):hover .card-tooltip {
+  opacity: 1;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* KONTAK */
+.school-contact {
+  margin-bottom: 60px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  background: var(--profile-surface);
+  border: 1px solid var(--profile-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--profile-primary);
+  box-shadow: 0 8px 24px rgba(45, 142, 89, 0.1);
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(45, 142, 89, 0.1);
+  color: var(--profile-primary);
+  font-size: 20px;
+}
+
+.contact-card span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--profile-primary-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.contact-card p {
+  color: var(--profile-text);
+  line-height: 1.6;
+  margin: 0;
+  font-size: 15px;
+}
+
+.maps-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.maps-embed {
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--profile-border);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.maps-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.maps-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  background: var(--profile-primary);
+  color: #ffffff;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  margin-top: 24px;
+  transition: all 0.3s ease;
+}
+
+.maps-link:hover {
+  background: var(--profile-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(45, 142, 89, 0.3);
+}
+
+.profile-error {
+  padding: 100px 0;
+  text-align: center;
+}
+
+.error-card {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 60px 40px;
+  background: var(--profile-surface);
+  border: 1px solid var(--profile-border);
+  border-radius: 24px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+
+.error-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(45, 142, 89, 0.1);
+  color: var(--profile-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 24px;
+}
+
+.profile-error h1 {
+  font-size: 28px;
+  color: var(--profile-text);
+  margin: 0 0 12px;
+}
+
+.profile-error p {
+  color: var(--profile-muted);
+  font-size: 16px;
+  margin: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .profile-hero {
+    padding: 90px 0;
+  }
+
+  .hero-stats {
+    gap: 20px;
+  }
+
+  .hero-stat {
+    min-width: 90px;
+    padding: 10px 16px;
+  }
+
+  .hero-stat-value {
+    font-size: 24px;
+  }
+
+  .profile-section {
+    padding: 80px 0;
+  }
+
+  .timeline {
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    left: 14px;
+  }
+
+  .timeline-marker {
+    left: -46px;
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+    top: 8px;
+  }
+
+  .timeline-content {
+    padding: 26px 32px;
+  }
+
+  .value-card {
+    padding: 26px;
+  }
+
+  .contact-card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-hero {
+    padding: 80px 0;
+    text-align: center;
+  }
+
+  .profile-hero h1 {
+    text-align: center;
+  }
+
+  .hero-stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero-stat {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  .profile-values {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline {
+    padding-left: 30px;
+  }
+
+  .timeline::before {
+    left: 10px;
+  }
+
+  .timeline-marker {
+    left: -36px;
+  }
+
+  .profile-intro,
+  .timeline,
+  .school-contact {
+    margin-bottom: 60px;
+  }
+
+  .maps-embed {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-badge {
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+
+  .profile-hero h1 {
+    font-size: 32px;
+  }
+
+  .timeline-content {
+    padding: 22px 24px;
+  }
+
+  .value-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px;
+  }
+
+  .value-icon {
+    align-self: flex-start;
+  }
+
+  .contact-card {
+    padding: 20px;
+  }
+}
